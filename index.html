@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slow Train</title>
+<meta name="description" content="A painted steam train looping through a mountain valley in four seasons. Change the season, time, weather and camera. Drawn entirely by code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yash0xdev.github.io/slow-train/">
+<meta property="og:title" content="Slow Train">
+<meta property="og:description" content="A painted steam train looping through a mountain valley in four seasons. Change the season, time, weather and camera. Drawn entirely by code.">
+<meta property="og:image" content="https://yash0xdev.github.io/slow-train/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green steam engine pulling red carriages over a stone viaduct in autumn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A painted 3D steam train that loops through a mountain valley, past a lake, stone viaduct, tunnel, windmill and village. Switch between spring, summer, autumn and winter, slide the time of day, call rain or snow, change camera and blow the whistle. Drawn entirely by code in a hand-painted storybook style. Also: relaxing train scene, seasons diorama, model railway.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--coach:#5b171b;--deep:#3d0d11;--cream:#fbeccb;--soft:#e0b9a4;--brass:#f0bd5c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#c9b7a0;color:var(--cream);font:600 14px/1.25 "Gill Sans","Gill Sans MT","Gill Sans Nova",Cabin,"Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}canvas.turning{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:7px;height:38px;padding:0 12px;white-space:nowrap;touch-action:manipulation}
+button:hover{background:#ffffff1a}button[aria-pressed=true]{background:var(--brass);color:var(--deep)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px 14px;padding:7px 14px;background:var(--coach);border-radius:12px;box-shadow:inset 0 0 0 2px var(--coach),inset 0 0 0 3px #f0bd5c8c,0 8px 26px #1c060899;max-width:calc(100vw - 20px)}
+.set{display:flex;gap:2px;flex:none}
+label{display:flex;align-items:center;gap:9px;color:var(--soft);flex:none}
+#clock{color:var(--cream);width:38px;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;height:30px;margin:0;background:none;cursor:pointer;width:150px}#speed{width:76px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--track,#ffffff3d)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--track,#ffffff3d)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--cream);border:3px solid var(--brass)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--cream);border:3px solid var(--brass)}
+#time{--track:linear-gradient(90deg,#4b4a86,#f3a386 12%,#ffe1a0 24%,#8fd3ee 42%,#8fd3ee 60%,#ffc574 74%,#ec7565 81%,#6a4d8c 88%,#1a2553)}
+#fail{position:fixed;inset:0;display:grid;place-items:center;background:var(--coach);padding:30px;text-align:center;font-size:18px}#fail[hidden]{display:none}
+body.bare #bar{visibility:hidden}
+@media(max-width:1330px){button{padding:0 9px}#bar{column-gap:11px}}
+@media(max-width:1210px){#bar{flex-wrap:wrap;justify-content:center;width:max-content}}
+@media(max-width:760px){#speed{display:none}label:has(#speed){display:none}#bar{width:calc(100vw - 20px);padding:8px 10px;bottom:10px;gap:4px 8px}button{padding:0 8px;height:40px}#bar{font-size:13px}#time{width:110px}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A steam train travelling through a painted valley. Drag to look around, scroll to zoom."></canvas>
+<nav id="bar" aria-label="Controls">
+  <div class="set" id="seasons" role="group" aria-label="Season"><button data-s="0">Spring</button><button data-s="1">Summer</button><button data-s="2">Autumn</button><button data-s="3">Winter</button></div>
+  <label><span id="clock">16:30</span><input type="range" id="time" min="5" max="23.5" step="0.05" value="16.5" aria-label="Time of day"></label>
+  <div class="set"><button id="flow" aria-pressed="false" title="Days and seasons pass by themselves">Let time pass</button><button id="wet" aria-pressed="false">Rain</button></div>
+  <div class="set" id="views" role="group" aria-label="Camera"><button data-v="film" title="Cuts between camera positions">Film</button><button data-v="follow" title="Drag to turn, scroll to zoom">Follow</button><button data-v="driver">Driver</button><button data-v="window">Window</button></div>
+  <label>Speed<input type="range" id="speed" min="0" max="20" step="0.5" value="9"></label>
+  <div class="set"><button id="whistle" title="Whistle (Space)">Whistle</button><button id="sound" aria-pressed="false">Sound</button></div>
+</nav>
+<div id="fail" hidden></div>
+<script src="kit.js"></script><script src="valley.js"></script><script src="models.js"></script><script src="shaders.js"></script><script src="main.js"></script>
+</body>
+</html>
